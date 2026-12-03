@@ -1,0 +1,15 @@
+{
+    "id": "obs-multi-rtmp",
+    "name": "obs-multi-rtmp",
+    "display_name": "Multiple RTMP Output",
+    "version": "0.8.1.0",
+    "description": "Stream to multiple RTMP/SRT/RIST/WHIP destinations at the same time.",
+    "long_description": "Adds a \"Multiple output\" dock to OBS Studio. Each target can reuse the main stream encoder or use its own scene, resolution, encoder and audio track, and can start and stop together with OBS.",
+    "urls": {
+        "repository": "https://github.com/sorayuki/obs-multi-rtmp",
+        "website": "https://sorayuki.github.io/obs-multi-rtmp",
+        "support": "https://github.com/sorayuki/obs-multi-rtmp/issues"
+    },
+    "has_banner": false,
+    "has_icon": false
+}

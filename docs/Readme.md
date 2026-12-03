@@ -8,86 +8,90 @@
   gtag('config', 'UA-163314878-1');
 </script>
 
-# OBS 同時配信プラグイン
+# OBS Multi-Platform Streaming Plugin
 
-本プラグインは複数のサイトで同時配信を行なうために作ってみた物です。
+This plugin lets you stream to several sites at the same time from OBS Studio.
 
-# スクリーンショット
+**Requires OBS Studio 33.0 or newer.**
+
+# Screenshot
 
 ![screenshot](./screenshot.jpg)
 
 
-# ダウンロード
+# Download
 
-[リリースページ](https://github.com/sorayuki/obs-multi-rtmp/releases/)
+[Releases page](https://github.com/sorayuki/obs-multi-rtmp/releases/)
 
-現在、更新の自動チェック機能は搭載していません。
-
-
-# Windows版インストール手順
-
-## インストーラーを使用する場合
-
-そのままインストールを実行してください。
-
-インストール先のフォルダーは変更をしないでください。
-
-## ポータブル版の場合
-
-圧縮ファイルを展開後に「C:\Program Files\obs-studio」へファイルを配置してください。
-
-## アンインストール
-
-インストーラーを使用してアンインストールが行えます。
-
-インストーラーでこのプラグインが正しく削除できなかった場合は、「C:\ProgramData\obs-studio\plugins\obs-multi-rtmp」のフォルダーを削除で消す事ができます。ファイル名を指定して実行で「%programdata%」と入力すると対象のフォルダーを開く事ができます。
-
-「ProgramData」は通常だと非表示になっているのでご注意ください。
+There is no automatic update check at the moment.
 
 
-# インストール要件 (Windows版)
+# Installing on Windows
 
- OBS-Studioのバージョンに合わせてください。
+## Installer
 
+Run the installer as-is. Do not change the install folder.
 
-# よくある質問 (FAQ)
+## Zip (portable)
 
-**Q: 同時配信のドックウィンドウが表示されなくなりました。ドックをリセットしても変りません。**
+Extract the zip into `C:\ProgramData\obs-studio\plugins`. You should end up with
+`C:\ProgramData\obs-studio\plugins\obs-multi-rtmp\obs-multi-rtmp.dll`.
 
-A: たまに発生するバグのようです。原因は不明ですが、以下の手順でドックをリセットする事が可能です。
+(Older versions were extracted into `C:\Program Files\obs-studio`. OBS 33 marks that
+location as *Legacy* and will stop loading it in OBS 34, so delete the old files from
+there.)
 
-スタジオモードに変更をするとドックウィンドウが表示されるかもしれません。
+## Uninstall
 
-もし、それでも表示がされない場合は
+Run the installer again and choose **No** to uninstall.
 
-1. 「ヘルプ　→　ログファイル　→　ログファイルを表示」を行なう
-2. OBSを終了する
-3. 「AppData\Roaming\obs-studio」の格納先を開く(ファイル名を指定して実行で「%appdata%」と入力すると対象のフォルダーを開く事ができます)
-4. 「global.ini」をテキストエディタで開く
-5. DockState=XXXXXXXX(長い文字列になっています)を探す
-6. その行を削除をし、保存をする
+If the installer doesn't remove the plugin, delete the folder
+`C:\ProgramData\obs-studio\plugins\obs-multi-rtmp` yourself. Typing `%programdata%` into
+the Run dialog (Win+R) opens the folder.
 
-の手順で直ると思います。
-
-
-# ビルド方法
-
-断続的インテグレーションのスクリプトをご参照ください。
+Note that `ProgramData` is hidden by default.
 
 
-# 寄付 / Donate
+# Requirements (Windows)
 
-如果你觉得这个工具很有用想要捐赠，这里是链接。注意：这不是提需求的渠道。
+Use the plugin release that matches your OBS Studio version.
 
-このツールの開発に支援もとい投げ銭をしたいと思った方は以下のリンクからお願いします。(機能のリクエストは受け付けていません)
 
-If you regard this tool useful and want to doante for some, here is the link. (It's not for feature request.)
+# FAQ
 
-## PayPal / 贝宝
-[PayPal / 贝宝](https://paypal.me/sorayuki0)
+**Q: The Multiple output dock is gone and resetting docks doesn't bring it back.**
 
-## AliPay または WeChat / 支付宝或微信
+A: This is an occasional bug with an unknown cause. You can reset the dock layout like this.
 
-[AliPay](./zhi.png) 
+Switching to Studio Mode sometimes makes the dock reappear.
+
+If it still doesn't show up:
+
+1. Open **Help → Log Files → Show Log Files**
+2. Close OBS
+3. Open `AppData\Roaming\obs-studio` (type `%appdata%` into the Run dialog)
+4. Open `user.ini` (`global.ini` on older OBS versions) in a text editor
+5. Find the line `DockState=XXXXXXXX` (a long string)
+6. Delete that line and save
+
+That should fix it.
+
+
+# Building
+
+See the continuous integration scripts in the repository.
+
+
+# Donate
+
+If you find this tool useful and want to donate, here is the link. (Donations are not for
+feature requests.)
+
+## PayPal
+[PayPal](https://paypal.me/sorayuki0)
+
+## AliPay or WeChat
+
+[AliPay](./zhi.png)
 
 [WeChat](./wechat.jpg)

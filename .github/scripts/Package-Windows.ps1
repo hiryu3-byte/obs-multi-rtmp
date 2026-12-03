@@ -90,8 +90,8 @@ function Package {
             }
         }
     }
-    AddDirectory "obs-plugins/64bit" "${ProjectRoot}/release/${Configuration}/${ProductName}/bin/64bit"
-    AddDirectory "data/obs-plugins/${ProductName}" "${ProjectRoot}/release/${Configuration}/${ProductName}/data"
+    # OBS Studio 33+ layout. Extract the zip into C:\ProgramData\obs-studio\plugins
+    AddDirectory "${ProductName}" "${ProjectRoot}/release/${Configuration}/${ProductName}"
     $zipf.Dispose()
     Log-Group
 

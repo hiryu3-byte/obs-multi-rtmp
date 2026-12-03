@@ -156,7 +156,7 @@ function(_check_dependencies)
 
     set(skip FALSE)
     if(dependency STREQUAL prebuilt OR dependency STREQUAL qt6)
-      if(OBS_DEPENDENCY_${dependency}_${arch}_HASH STREQUAL ${hash})
+      if("${OBS_DEPENDENCY_${dependency}_${arch}_HASH}" STREQUAL "${hash}")
         _check_deps_version(${version})
 
         if(found)
@@ -178,7 +178,13 @@ function(_check_dependencies)
 
     if(NOT EXISTS "${dependencies_dir}/${file}")
       message(STATUS "Downloading ${url}")
-      file(DOWNLOAD "${url}" "${dependencies_dir}/${file}" STATUS download_status EXPECTED_HASH SHA256=${hash})
+      if(hash STREQUAL "")
+        # No pinned hash in buildspec.json (e.g. right after bumping the OBS version).
+        # Download unverified and print the hash so it can be pinned.
+        file(DOWNLOAD "${url}" "${dependencies_dir}/${file}" STATUS download_status)
+      else()
+        file(DOWNLOAD "${url}" "${dependencies_dir}/${file}" STATUS download_status EXPECTED_HASH SHA256=${hash})
+      endif()
 
       list(GET download_status 0 error_code)
       list(GET download_status 1 error_message)
@@ -191,7 +197,12 @@ function(_check_dependencies)
       endif()
     endif()
 
-    if(NOT OBS_DEPENDENCY_${dependency}_${arch}_HASH STREQUAL ${hash})
+    if(hash STREQUAL "")
+      file(SHA256 "${dependencies_dir}/${file}" hash)
+      message(WARNING "No SHA256 pinned for ${label} (${platform}) in buildspec.json. Downloaded file hash is:\n  ${hash}\nAdd it to buildspec.json to enable verification.")
+    endif()
+
+    if(NOT "${OBS_DEPENDENCY_${dependency}_${arch}_HASH}" STREQUAL "${hash}")
       file(REMOVE_RECURSE "${dependencies_dir}/${destination}")
     endif()
 
